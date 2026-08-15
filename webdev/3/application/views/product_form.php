@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+
     <title><?= isset($product) ? 'Edit' : 'Tambah'; ?> Tambah</title>
+
 
 </head>
 <body>
