@@ -1,0 +1,28 @@
+Soal 20 
+$data = [
+    'nama' => 'Kain',
+    'harga' => 10000,
+'qty' => 15
+];
+
+echo $data['qty'];
+
+qty was undefined
+
+Soal 21
+SELECT
+    a.i_product,
+    a.e_product,
+    c.e_category
+FROM mst_product a
+LEFT JOIN mst_category c
+    ON c.id_category = a.id_category;
+
+Soal 22
+$('#btn-save').click(function () {
+
+    var nama = $('#nama').val();
+
+    console.log(nama);
+
+});

@@ -1,0 +1,77 @@
+Data Setup
+
+insert into mst_product (i_product, e_product, v_price, n_stock, f_active)
+values 
+    ('TOURING 001', 'BMW R1300GS', 1145000000.00, 45.00, true),
+    ('SPORT 002', 'BMW S1000RR', 1240000000.00, 12.00, true),
+    ('SPORT 003', 'Ducati Panigale V4S', 1297000000.00, 3.00, true),
+    ('SPORT 004', 'Ducati Streetfighter V4S', 1000000000.00, 0.00, false), 
+    ('DAILY 005', 'Kawasaki Z900SE', 248500000.00, 88.00, true),
+    ('DAILY 006', 'Kawasaki Z1100', 399900000.00, 62.00, true),
+    ('LUXURY 007',  'Mercedes-Benz S 450 4MATIC Luxury', 3365000000.00, 4.00, true), 
+    ('TOURING 008', 'Harley Davidson Road Glide', 1159000000.00, 7.00, true),
+    ('TOURING 009', 'Ducati Diavel V4', 610000000.00, 24.00, true),
+    ('DAILY 010', 'Honda X-ADV', 453450000.00, 51.00, true);
+
+Level 5 
+
+select * 
+from test.public.mst_product 
+where f_active = true 
+order by e_product arc;
+
+Level 6
+
+select *
+from mst_product 
+where v_price > 1000000000
+
+Level 7
+
+select n_stock,
+case 
+	when n_stock = 0 then 'habis'
+	when n_stock >= 1 and n_stock <= 20 then 'menipis'
+	when n_stock >=21 and n_stock <=100 then 'cukup'
+	when n_stock > 100 then 'banyak'
+	else  'error'
+end as penjelasan_stock
+from mst_product;
+
+Level 8
+
+insert into mst_category (e_category)
+values ('Sport'),
+('Touring'),
+('Daily'),
+('Luxury');
+
+alter table mst_product
+add constraint unique_i_product unique (i_product),
+add column id_category int references mst_category(id_category);
+
+update mst_product set id_category = 1 where i_product ilike 'sport%';
+update mst_product set id_category = 2 where i_product ilike 'touring%';
+update mst_product set id_category = 3 where i_product ilike 'daily%';
+update mst_product set id_category = 4 where i_product ilike 'luxury%';
+
+select i_product, e_product,e_category, v_price, n_stock
+from mst_product
+join mst_category using (id_category);
+
+Level 9 
+
+select 
+c.e_category as kategori,
+count(p.id_product) as jumlah_produk,
+sum(p.n_stock) as total_stok
+from mst_product p
+join mst_category c using (id_category)
+group by c.e_category;
+
+Level 10 
+
+select *, case when v_price > 1000000000 and n_stock < 10 then 'Perlu restrock' else 'Stok banyak' end as "Summary"
+from mst_product
+order by id_product asc;
+
