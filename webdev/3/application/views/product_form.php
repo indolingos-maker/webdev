@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title><?= isset($product) ? 'Edit' : 'Kurang'; ?> Product</title>
+    <title><?= isset($product) ? 'Edit' : 'Tambah'; ?> Product</title>
 
 </head>
 <body>
